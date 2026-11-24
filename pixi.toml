@@ -1,0 +1,10 @@
+[workspace]
+authors = ["hightree <dev.hightree@gmail.com>"]
+channels = ["conda-forge"]
+name = "Control"
+platforms = ["osx-arm64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
