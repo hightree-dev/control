@@ -1,6 +1,6 @@
 [workspace]
 authors = ["hightree <dev.hightree@gmail.com>"]
-channels = ["conda-forge"]
+channels = ["https://prefix.dev/conda-forge", "conda-forge"]
 name = "Control"
 platforms = ["osx-arm64"]
 version = "0.1.0"
@@ -8,3 +8,4 @@ version = "0.1.0"
 [tasks]
 
 [dependencies]
+python = "3.12.*"
