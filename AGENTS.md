@@ -23,4 +23,5 @@
 - **Atomic commits with Conventional Commits**: `chore:`, `feat:`, `fix:`, `refactor:`, `test:`.
 - **Merge strategy**: Squash & Merge via GitHub PR.
 - **Review handoff**: Every PR and review summary must include **What**, **Why**, and **Test**.
+- **PR description language**: Write PR descriptions (What / Why / Test) in Korean.
 - Wait for user review and approval before merging or starting the next PR.
