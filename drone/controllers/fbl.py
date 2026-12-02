@@ -18,10 +18,10 @@ class FBLGains:
 
 def default_fbl_gains() -> FBLGains:
     return FBLGains(
-        kp_pos=np.array([4.0, 4.0, 6.0], dtype=np.float64),
-        kd_pos=np.array([3.2, 3.2, 4.2], dtype=np.float64),
-        kp_att=np.array([100.0, 100.0, 100.0], dtype=np.float64),
-        kd_att=np.array([20.0, 20.0, 20.0], dtype=np.float64),
+        kp_pos=np.array([9.0, 9.0, 9.0], dtype=np.float64),
+        kd_pos=np.array([5.4, 5.4, 5.4], dtype=np.float64),
+        kp_att=np.array([225.0, 225.0, 225.0], dtype=np.float64),
+        kd_att=np.array([30.0, 30.0, 30.0], dtype=np.float64),
     )
 
 
