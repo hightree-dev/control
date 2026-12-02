@@ -2,6 +2,7 @@ import argparse
 
 import numpy as np
 
+from drone.controllers.backstepping import BacksteppingController
 from drone.controllers.fbl import FeedbackLinearizationController
 from drone.controllers.pid import CascadedPIDController
 from drone.plant import QuadrotorPlant
@@ -15,7 +16,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--controller",
-        choices=["pid", "fbl"],
+        choices=["pid", "fbl", "backstepping"],
         default="pid",
     )
     parser.add_argument(
@@ -35,6 +36,8 @@ def main() -> None:
     controller: Controller
     if args.controller == "fbl":
         controller = FeedbackLinearizationController(params)
+    elif args.controller == "backstepping":
+        controller = BacksteppingController(params)
     else:
         controller = CascadedPIDController(params)
 
