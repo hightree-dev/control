@@ -2,9 +2,10 @@ import argparse
 
 import numpy as np
 
+from drone.controllers.fbl import FeedbackLinearizationController
 from drone.controllers.pid import CascadedPIDController
 from drone.plant import QuadrotorPlant
-from drone.sim import SimConfig, compute_metrics, run_simulation
+from drone.sim import Controller, SimConfig, compute_metrics, run_simulation
 from drone.trajectories import CircleTrajectory, StepTrajectory, Trajectory
 from drone.types import DroneParams, State
 from drone.viz import animate_3d, plot_simulation
@@ -12,6 +13,11 @@ from drone.viz import animate_3d, plot_simulation
 
 def main() -> None:
     parser = argparse.ArgumentParser()
+    parser.add_argument(
+        "--controller",
+        choices=["pid", "fbl"],
+        default="pid",
+    )
     parser.add_argument(
         "--trajectory",
         choices=["step", "circle"],
@@ -26,7 +32,11 @@ def main() -> None:
         gravity_mps2=9.81,
     )
     plant = QuadrotorPlant(params)
-    controller = CascadedPIDController(params)
+    controller: Controller
+    if args.controller == "fbl":
+        controller = FeedbackLinearizationController(params)
+    else:
+        controller = CascadedPIDController(params)
 
     trajectory: Trajectory
     if args.trajectory == "circle":
