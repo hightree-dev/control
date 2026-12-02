@@ -33,7 +33,7 @@ def main() -> None:
         trajectory = CircleTrajectory(
             center_p_ned=np.array([0.0, 0.0, -3.0], dtype=np.float64),
             radius_m=1.5,
-            angular_speed_radps=0.6,
+            angular_speed_radps=1.6,
         )
         ref0 = trajectory.get_reference(0.0)
         initial_state = State(

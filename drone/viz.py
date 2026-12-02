@@ -82,7 +82,7 @@ def plot_simulation(log: SimLog, show: bool = True) -> Figure:
 
 def animate_3d(
     log: SimLog,
-    arm_length_m: float = 0.25,
+    arm_length_m: float = 0.35,
     fps: int = 30,
     show: bool = True,
 ) -> tuple[Figure, FuncAnimation]:
