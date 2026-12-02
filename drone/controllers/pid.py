@@ -2,8 +2,7 @@ from dataclasses import dataclass
 
 import numpy as np
 
-from drone.plant import E3_NED
-from drone.so3 import rotmat_to_euler_zyx
+from drone.controllers.common import accel_to_thrust_and_euler, attitude_error_euler
 from drone.types import ControlInput, DroneParams, Reference, State, Vec3
 
 
@@ -26,10 +25,6 @@ def default_pid_gains() -> PIDGains:
         kp_att=np.array([2.5, 2.5, 1.5], dtype=np.float64),
         kd_att=np.array([0.45, 0.45, 0.4], dtype=np.float64),
     )
-
-
-def _wrap_angle_rad(angle_rad: float) -> float:
-    return float((angle_rad + np.pi) % (2.0 * np.pi) - np.pi)
 
 
 class CascadedPIDController:
@@ -61,41 +56,11 @@ class CascadedPIDController:
             + self.gains.ki_pos * self._pos_integral
             + self.gains.kd_pos * vel_err
         )
-        f_ned = self.params.mass_kg * (self.params.gravity_mps2 * E3_NED - a_cmd)
-
-        body_down_ned = state.R_body_to_ned @ E3_NED
-        thrust_n = max(0.0, float(np.dot(f_ned, body_down_ned)))
-
-        c_yaw = float(np.cos(ref.yaw_rad))
-        s_yaw = float(np.sin(ref.yaw_rad))
-        fx_yaw = c_yaw * float(f_ned[0]) + s_yaw * float(f_ned[1])
-        fy_yaw = -s_yaw * float(f_ned[0]) + c_yaw * float(f_ned[1])
-        fz_yaw = max(1e-6, float(f_ned[2]))
-
-        pitch_des = float(
-            np.clip(
-                np.arctan2(fx_yaw, fz_yaw),
-                -self.gains.max_tilt_rad,
-                self.gains.max_tilt_rad,
-            )
-        )
-        roll_des = float(
-            np.clip(
-                np.arctan2(-fy_yaw, np.hypot(fx_yaw, fz_yaw)),
-                -self.gains.max_tilt_rad,
-                self.gains.max_tilt_rad,
-            )
+        thrust_n, euler_des = accel_to_thrust_and_euler(
+            a_cmd, ref.yaw_rad, state, self.params, self.gains.max_tilt_rad
         )
 
-        euler = rotmat_to_euler_zyx(state.R_body_to_ned)
-        att_err = np.array(
-            [
-                roll_des - float(euler[0]),
-                pitch_des - float(euler[1]),
-                _wrap_angle_rad(ref.yaw_rad - float(euler[2])),
-            ],
-            dtype=np.float64,
-        )
+        att_err = attitude_error_euler(euler_des, state)
         omega_des = np.array([0.0, 0.0, ref.yaw_rate_radps], dtype=np.float64)
         torque_body = self.gains.kp_att * att_err + self.gains.kd_att * (
             omega_des - state.omega_body
