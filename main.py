@@ -4,6 +4,7 @@ import numpy as np
 
 from drone.controllers.backstepping import BacksteppingController
 from drone.controllers.fbl import FeedbackLinearizationController
+from drone.controllers.ismc import ISMCController
 from drone.controllers.pid import CascadedPIDController
 from drone.controllers.smc import SMCController
 from drone.plant import QuadrotorPlant
@@ -22,7 +23,7 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--controller",
-        choices=["pid", "fbl", "backstepping", "smc"],
+        choices=["pid", "fbl", "backstepping", "smc", "ismc"],
         default="pid",
     )
     parser.add_argument(
@@ -46,6 +47,8 @@ def main() -> None:
         controller = BacksteppingController(params)
     elif args.controller == "smc":
         controller = SMCController(params)
+    elif args.controller == "ismc":
+        controller = ISMCController(params)
     else:
         controller = CascadedPIDController(params)
 
