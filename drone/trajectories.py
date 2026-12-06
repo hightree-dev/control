@@ -72,3 +72,32 @@ class CircleTrajectory:
             yaw_rad=self.yaw_rad,
             yaw_rate_radps=0.0,
         )
+
+
+@dataclass(frozen=True)
+class RollercoasterTrajectory:
+    center_p_ned: Vec3
+    radius_m: float = 2.0
+    angular_speed_radps: float = 2.6
+    yaw_rad: float = 0.0
+
+    def get_reference(self, t_s: float) -> Reference:
+        angle = self.angular_speed_radps * t_s
+        cos_a = float(np.cos(angle))
+        sin_a = float(np.sin(angle))
+        r = self.radius_m
+        w = self.angular_speed_radps
+
+        offset = np.array([r * sin_a, 0.0, r * cos_a], dtype=np.float64)
+        v_ned = np.array([r * w * cos_a, 0.0, -r * w * sin_a], dtype=np.float64)
+        a_ned = np.array(
+            [-r * (w**2) * sin_a, 0.0, -r * (w**2) * cos_a],
+            dtype=np.float64,
+        )
+        return Reference(
+            p_ned=self.center_p_ned + offset,
+            v_ned=v_ned,
+            a_ned=a_ned,
+            yaw_rad=self.yaw_rad,
+            yaw_rate_radps=0.0,
+        )
