@@ -7,7 +7,12 @@ from drone.controllers.fbl import FeedbackLinearizationController
 from drone.controllers.pid import CascadedPIDController
 from drone.plant import QuadrotorPlant
 from drone.sim import Controller, SimConfig, compute_metrics, run_simulation
-from drone.trajectories import CircleTrajectory, StepTrajectory, Trajectory
+from drone.trajectories import (
+    CircleTrajectory,
+    RollercoasterTrajectory,
+    StepTrajectory,
+    Trajectory,
+)
 from drone.types import DroneParams, State
 from drone.viz import animate_3d, plot_simulation
 
@@ -21,7 +26,7 @@ def main() -> None:
     )
     parser.add_argument(
         "--trajectory",
-        choices=["step", "circle"],
+        choices=["step", "circle", "rollercoaster"],
         default="step",
     )
     parser.add_argument("--no-plot", action="store_true")
@@ -47,6 +52,19 @@ def main() -> None:
             center_p_ned=np.array([0.0, 0.0, -3.0], dtype=np.float64),
             radius_m=1.5,
             angular_speed_radps=1.6,
+        )
+        ref0 = trajectory.get_reference(0.0)
+        initial_state = State(
+            p_ned=ref0.p_ned,
+            v_ned=ref0.v_ned,
+            R_body_to_ned=np.eye(3, dtype=np.float64),
+            omega_body=np.zeros(3, dtype=np.float64),
+        )
+    elif args.trajectory == "rollercoaster":
+        trajectory = RollercoasterTrajectory(
+            center_p_ned=np.array([0.0, 0.0, -3.5], dtype=np.float64),
+            radius_m=2.0,
+            angular_speed_radps=2.6,
         )
         ref0 = trajectory.get_reference(0.0)
         initial_state = State(
