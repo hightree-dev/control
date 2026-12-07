@@ -65,12 +65,22 @@ class CircleTrajectory:
             [-r * (w**2) * cos_a, -r * (w**2) * sin_a, 0.0],
             dtype=np.float64,
         )
+        j_ned = np.array(
+            [r * (w**3) * sin_a, -r * (w**3) * cos_a, 0.0],
+            dtype=np.float64,
+        )
+        s_ned = np.array(
+            [r * (w**4) * cos_a, r * (w**4) * sin_a, 0.0],
+            dtype=np.float64,
+        )
         return Reference(
             p_ned=self.center_p_ned + offset,
             v_ned=v_ned,
             a_ned=a_ned,
             yaw_rad=self.yaw_rad,
             yaw_rate_radps=0.0,
+            j_ned=j_ned,
+            s_ned=s_ned,
         )
 
 
@@ -94,10 +104,20 @@ class RollercoasterTrajectory:
             [-r * (w**2) * sin_a, 0.0, -r * (w**2) * cos_a],
             dtype=np.float64,
         )
+        j_ned = np.array(
+            [-r * (w**3) * cos_a, 0.0, r * (w**3) * sin_a],
+            dtype=np.float64,
+        )
+        s_ned = np.array(
+            [r * (w**4) * sin_a, 0.0, r * (w**4) * cos_a],
+            dtype=np.float64,
+        )
         return Reference(
             p_ned=self.center_p_ned + offset,
             v_ned=v_ned,
             a_ned=a_ned,
             yaw_rad=self.yaw_rad,
             yaw_rate_radps=0.0,
+            j_ned=j_ned,
+            s_ned=s_ned,
         )
