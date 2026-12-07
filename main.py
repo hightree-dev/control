@@ -2,6 +2,7 @@ import argparse
 
 import numpy as np
 
+from drone.controllers.adaptive_backstepping import AdaptiveBacksteppingController
 from drone.controllers.backstepping import BacksteppingController
 from drone.controllers.fbl import FeedbackLinearizationController
 from drone.controllers.full_backstepping import FullBacksteppingController
@@ -24,7 +25,15 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "--controller",
-        choices=["pid", "fbl", "backstepping", "full-backstepping", "smc", "ismc"],
+        choices=[
+            "pid",
+            "fbl",
+            "backstepping",
+            "adaptive_backstepping",
+            "full-backstepping",
+            "smc",
+            "ismc",
+        ],
         default="pid",
     )
     parser.add_argument(
@@ -46,6 +55,8 @@ def main() -> None:
         controller = FeedbackLinearizationController(params)
     elif args.controller == "backstepping":
         controller = BacksteppingController(params)
+    elif args.controller == "adaptive_backstepping":
+        controller = AdaptiveBacksteppingController(params)
     elif args.controller == "full-backstepping":
         controller = FullBacksteppingController(params)
     elif args.controller == "smc":
