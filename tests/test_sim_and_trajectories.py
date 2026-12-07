@@ -62,8 +62,12 @@ def test_circle_trajectory_kinematic_consistency() -> None:
 
         v_fd = (ref_plus.p_ned - ref_minus.p_ned) / (2.0 * eps)
         a_fd = (ref_plus.v_ned - ref_minus.v_ned) / (2.0 * eps)
+        j_fd = (ref_plus.a_ned - ref_minus.a_ned) / (2.0 * eps)
+        s_fd = (ref_plus.j_ned - ref_minus.j_ned) / (2.0 * eps)
         assert np.allclose(ref.v_ned, v_fd, atol=1e-6)
         assert np.allclose(ref.a_ned, a_fd, atol=1e-6)
+        assert np.allclose(ref.j_ned, j_fd, atol=1e-5)
+        assert np.allclose(ref.s_ned, s_fd, atol=1e-4)
 
 
 def test_run_simulation_hover_controller_zero_error() -> None:
@@ -128,8 +132,12 @@ def test_rollercoaster_trajectory_kinematic_consistency() -> None:
 
         v_fd = (ref_plus.p_ned - ref_minus.p_ned) / (2.0 * eps)
         a_fd = (ref_plus.v_ned - ref_minus.v_ned) / (2.0 * eps)
+        j_fd = (ref_plus.a_ned - ref_minus.a_ned) / (2.0 * eps)
+        s_fd = (ref_plus.j_ned - ref_minus.j_ned) / (2.0 * eps)
         assert np.allclose(ref.v_ned, v_fd, atol=1e-5)
         assert np.allclose(ref.a_ned, a_fd, atol=1e-4)
+        assert np.allclose(ref.j_ned, j_fd, atol=1e-3)
+        assert np.allclose(ref.s_ned, s_fd, atol=1e-2)
         assert np.isclose(float(np.dot(offset, ref.v_ned)), 0.0, atol=1e-12)
         assert np.allclose(ref.a_ned, -(w**2) * offset, atol=1e-12)
 
